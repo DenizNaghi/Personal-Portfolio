@@ -3,77 +3,279 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio · Home</title>
-  <meta name="description" content="Home page of a personal portfolio for SITE 1101. Personal details are placeholders.">
+  <title>[Your name] - Creative Portfolio</title>
+  <meta name="description" content="A colorful personal portfolio for SITE 1101: Principles of Information Systems.">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#home">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="index.html">Portfolio</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="site-nav" aria-label="Primary">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-      </ul>
+    <a class="wordmark" href="#home" aria-label="Go to Home">
+      <span class="wordmark-flower" aria-hidden="true">✿</span>
+      <span>[Your name]</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Toggle navigation</span>
+      <span aria-hidden="true">☰</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+      <a href="#home" class="nav-link active" aria-current="page">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#islands" class="nav-link">Islands <span aria-hidden="true">Game</span></a>
     </nav>
   </header>
 
-  <main id="main" class="page">
-    <section class="hero">
-      <figure class="portrait">
-        <button class="photo-button" type="button">
-          <img src="images/profile.svg" alt="Placeholder for your profile photo" width="800" height="1000">
-        </button>
-        <figcaption class="photo-note">Replace this with your profile photo.</figcaption>
-      </figure>
+  <main>
+    <section id="home" class="home-section section-anchor" aria-labelledby="home-title">
+      <div class="sky-decoration cloud-one" aria-hidden="true"></div>
+      <div class="sky-decoration cloud-two" aria-hidden="true"></div>
+      <div class="sky-decoration butterfly" aria-hidden="true">✦</div>
 
-      <div>
-        <p class="eyebrow">SITE 1101</p>
-        <h1>[Your name]</h1>
-        <p class="intro">[A short introduction about you, written in your own words.]</p>
-        <dl class="facts">
-          <div>
-            <dt>University</dt>
-            <dd>[Your university]</dd>
+      <div class="home-grid">
+        <div class="home-copy">
+          <p class="eyebrow">Welcome to my little world</p>
+          <h1 id="home-title">Hello, I’m <span>[Your name]</span></h1>
+          <p class="home-intro">[A short personal introduction, written in your own words.]</p>
+          <a class="primary-button" href="#about">
+            Explore My World
+            <span aria-hidden="true">→</span>
+          </a>
+          <div class="home-stickers" aria-label="Portfolio highlights">
+            <span>🎨 Creative</span>
+            <span>🌱 Curious</span>
+            <span>💡 Learning</span>
           </div>
-          <div>
-            <dt>Major</dt>
-            <dd>[Your major]</dd>
-          </div>
-        </dl>
+        </div>
+
+        <div class="portrait-card">
+          <div class="tape tape-left" aria-hidden="true"></div>
+          <div class="tape tape-right" aria-hidden="true"></div>
+          <button class="photo-button" type="button" aria-label="Open profile photo">
+            <img src="images/profile.svg" alt="Placeholder for your profile photo" width="800" height="1000">
+          </button>
+          <p>My profile photo</p>
+        </div>
+      </div>
+
+      <div class="garden-strip" aria-hidden="true">
+        <span class="hill hill-one"></span>
+        <span class="hill hill-two"></span>
+        <span class="garden-flower flower-one">✿</span>
+        <span class="garden-flower flower-two">✿</span>
+        <span class="garden-flower flower-three">✿</span>
+        <span class="butterfly-one">⌁</span>
       </div>
     </section>
 
-    <section class="split" aria-label="Interests and goals">
-      <article>
-        <h2><span class="number">01</span>Interests</h2>
-        <p class="section-copy">[Your interests]</p>
-      </article>
-      <article>
-        <h2><span class="number">02</span>Goals</h2>
-        <p class="section-copy">[Your goals]</p>
-      </article>
+    <section id="about" class="about-section section-anchor" aria-labelledby="about-title">
+      <header class="section-heading">
+        <p class="eyebrow">Get to know me</p>
+        <h2 id="about-title">My Story</h2>
+        <p>[A one or two sentence introduction for this section.]</p>
+      </header>
+
+      <div class="about-grid">
+        <article class="about-card about-featured">
+          <span class="card-icon" aria-hidden="true">🌼</span>
+          <h3>About Me</h3>
+          <p>[Write a personal introduction here.]</p>
+        </article>
+        <article class="about-card yellow-card">
+          <span class="card-icon" aria-hidden="true">🎓</span>
+          <h3>Education</h3>
+          <p><strong>[University]</strong></p>
+          <p>[Degree or major]</p>
+        </article>
+        <article class="about-card pink-card">
+          <span class="card-icon" aria-hidden="true">✨</span>
+          <h3>Academic Interests</h3>
+          <p>[Your academic interests]</p>
+        </article>
+        <article class="about-card lavender-card">
+          <span class="card-icon" aria-hidden="true">🛠️</span>
+          <h3>Skills & Strengths</h3>
+          <p>[Your skills and strengths]</p>
+        </article>
+        <article class="about-card green-card">
+          <span class="card-icon" aria-hidden="true">🌿</span>
+          <h3>Hobbies & Interests</h3>
+          <p>[Your hobbies and interests]</p>
+        </article>
+        <article class="about-card blue-card">
+          <span class="card-icon" aria-hidden="true">🤝</span>
+          <h3>Activities & Volunteering</h3>
+          <p>[Your extracurricular activities]</p>
+        </article>
+        <article class="about-card wide-card">
+          <span class="card-icon" aria-hidden="true">🚀</span>
+          <h3>Future Goals</h3>
+          <p>[Your future goals and ambitions]</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="projects-section section-anchor" aria-labelledby="projects-title">
+      <header class="section-heading">
+        <p class="eyebrow">Things I’ve made</p>
+        <h2 id="projects-title">Projects</h2>
+        <p>Four little adventures from my learning journey.</p>
+      </header>
+
+      <div class="project-grid">
+        <article class="project-card project-yellow" data-project="logic">
+          <div class="project-image">
+            <img src="images/project-1.svg" alt="Logic gates project screenshot placeholder" width="1200" height="800">
+          </div>
+          <div class="project-content">
+            <p class="project-number">Project 01</p>
+            <h3>Logic gates</h3>
+            <p>[Short description of the logic gates project.]</p>
+            <dl>
+              <div><dt>My role</dt><dd>[Contribution]</dd></div>
+              <div><dt>Skills</dt><dd>[Tools / concepts]</dd></div>
+            </dl>
+            <button class="learn-button" type="button" data-project="logic">Learn More <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card project-pink" data-project="hour">
+          <div class="project-image">
+            <img src="images/hour-of-code.svg" alt="Hour of Code project screenshot placeholder" width="1200" height="800">
+          </div>
+          <div class="project-content">
+            <p class="project-number">Project 02</p>
+            <h3>Hour of Code</h3>
+            <p>[Short description of the Hour of Code project.]</p>
+            <dl>
+              <div><dt>My role</dt><dd>[Contribution]</dd></div>
+              <div><dt>Skills</dt><dd>[Tools / concepts]</dd></div>
+            </dl>
+            <button class="learn-button" type="button" data-project="hour">Learn More <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card project-green" data-project="robotics">
+          <div class="project-image">
+            <img src="images/robotics.svg" alt="Robotics project screenshot placeholder" width="1200" height="800">
+          </div>
+          <div class="project-content">
+            <p class="project-number">Project 03</p>
+            <h3>Robotics Project</h3>
+            <p>[Short description of the robotics project.]</p>
+            <dl>
+              <div><dt>My role</dt><dd>[Contribution]</dd></div>
+              <div><dt>Skills</dt><dd>[Tools / concepts]</dd></div>
+            </dl>
+            <button class="learn-button" type="button" data-project="robotics">Learn More <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card project-blue" data-project="website">
+          <div class="project-image">
+            <div class="website-placeholder" aria-label="Personal website screenshot placeholder">
+              <span>{ }</span>
+              <p>Personal website</p>
+            </div>
+          </div>
+          <div class="project-content">
+            <p class="project-number">Project 04</p>
+            <h3>Personal Website</h3>
+            <p>[Short description of this personal website.]</p>
+            <dl>
+              <div><dt>My role</dt><dd>[Contribution]</dd></div>
+              <div><dt>Skills</dt><dd>HTML, CSS, JavaScript</dd></div>
+            </dl>
+            <button class="learn-button" type="button" data-project="website">Learn More <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="islands" class="islands-section section-anchor" aria-labelledby="islands-title">
+      <header class="section-heading islands-heading">
+        <p class="eyebrow">The adventure begins</p>
+        <h2 id="islands-title">Explore My Islands</h2>
+        <p>Move your explorer, jump between islands, and discover five pieces of my story.</p>
+      </header>
+
+      <div class="game-shell">
+        <div class="game-toolbar">
+          <div class="progress-wrap" aria-live="polite">
+            <span>Journey progress</span>
+            <strong id="island-progress">0 / 5</strong>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+          </div>
+          <button id="restart-game" class="icon-button" type="button" title="Restart adventure" aria-label="Restart adventure">↻</button>
+        </div>
+
+        <div class="game-stage" id="game-stage">
+          <canvas id="island-canvas" width="900" height="520" aria-label="Playable island adventure map"></canvas>
+
+          <div id="game-welcome" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+            <div class="welcome-card">
+              <span class="welcome-icon" aria-hidden="true">🏝️</span>
+              <p class="eyebrow">Your tiny adventure</p>
+              <h3 id="welcome-title">Ready to explore?</h3>
+              <p>Use <strong>A / D</strong> or the arrow keys to move, <strong>Space / ↑</strong> to jump, and <strong>E</strong> to discover an island.</p>
+              <button id="start-adventure" class="primary-button" type="button">Start Adventure <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <div id="island-panel" class="island-panel" role="dialog" aria-modal="true" aria-labelledby="island-panel-title" hidden>
+            <button id="close-island-panel" class="panel-close" type="button" aria-label="Close island information">×</button>
+            <span id="island-panel-icon" class="panel-icon" aria-hidden="true"></span>
+            <p id="island-panel-kicker" class="eyebrow"></p>
+            <h3 id="island-panel-title"></h3>
+            <p id="island-panel-copy"></p>
+          </div>
+
+          <div id="completion-panel" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="completion-title" hidden>
+            <div class="welcome-card completion-card">
+              <span class="welcome-icon" aria-hidden="true">🏆</span>
+              <p class="eyebrow">Adventure complete</p>
+              <h3 id="completion-title">You found every island!</h3>
+              <p>Thanks for exploring my colorful corner of the internet.</p>
+              <button id="replay-adventure" class="primary-button" type="button">Explore Again <span aria-hidden="true">↻</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-controls" aria-label="Game controls">
+          <button type="button" data-control="left" aria-label="Move left">←</button>
+          <button type="button" data-control="right" aria-label="Move right">→</button>
+          <button type="button" data-control="jump" aria-label="Jump">↑</button>
+          <button type="button" data-control="interact" class="interact-control" aria-label="Interact with island">E</button>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>[Your name] · SITE 1101: Principles of Information Systems</p>
-    <!-- Replace your-username in the address below with your GitHub username. -->
-    <a class="github-link" href="https://github.com/your-username">
-      <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
-        <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.68 7.68 0 0 1 8 4.77c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-      </svg>
-      GitHub
-    </a>
+    <div>
+      <p class="footer-name">[Your name]</p>
+      <p>SITE 1101 — Principles of Information Systems</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/DenizNaghi/Personal-Portfolio" id="github-link" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </footer>
 
-  <dialog id="lightbox" aria-label="Enlarged photo">
-    <button id="lightbox-close" type="button">Close</button>
+  <dialog id="lightbox" aria-label="Enlarged image">
+    <button id="lightbox-close" type="button" aria-label="Close enlarged image">×</button>
     <img id="lightbox-image" alt="">
+  </dialog>
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title">
+    <button id="project-dialog-close" type="button" aria-label="Close project details">×</button>
+    <p id="project-dialog-kicker" class="eyebrow"></p>
+    <h2 id="project-dialog-title"></h2>
+    <p id="project-dialog-description"></p>
+    <dl class="project-dialog-details">
+      <div><dt>My role</dt><dd id="project-dialog-role"></dd></div>
+      <div><dt>Technologies & skills</dt><dd id="project-dialog-skills"></dd></div>
+    </dl>
   </dialog>
 
   <script src="js/main.js"></script>
