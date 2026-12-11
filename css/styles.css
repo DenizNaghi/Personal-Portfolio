@@ -1,0 +1,395 @@
+/* Shared styles for every page.
+   The values at the top are the Field Notes palette and type.
+   Change colors here once, and the whole site follows. */
+
+:root {
+  --paper: #f3eee4;
+  --paper-deep: #e7e0d2;
+  --ink: #221e19;
+  --muted: #5c564c;
+  --rule: #d4cbbd;
+  --green: #1f4a38;
+  --green-soft: #e3eee7;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --space: 1.25rem;
+  --page: 72rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--green);
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space);
+  top: 0;
+  transform: translateY(-120%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 0.8rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header,
+.site-footer,
+.page {
+  width: min(calc(100% - 2.5rem), var(--page));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wordmark {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  text-decoration: none;
+}
+
+.nav-toggle {
+  display: none;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: background-size 0.25s ease, color 0.25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--green);
+  background-size: 100% 1px;
+}
+
+.page {
+  padding-block: 3rem 4rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--green);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+}
+
+h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.intro,
+.section-copy,
+.project-copy {
+  max-width: 38rem;
+  color: var(--muted);
+}
+
+.facts {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.5rem;
+  padding: 0;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.75rem;
+}
+
+.facts dt {
+  color: var(--green);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.85fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  align-items: end;
+}
+
+.portrait {
+  margin: 0;
+  position: relative;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0.8rem -0.8rem -0.8rem 0.8rem;
+  background: var(--green-soft);
+}
+
+.photo-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.photo-button img {
+  display: block;
+  width: 100%;
+  transition: transform 0.35s ease;
+}
+
+.photo-button:hover img,
+.photo-button:focus-visible img {
+  transform: scale(1.03);
+}
+
+.photo-note {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.split,
+.stack {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+
+.split {
+  grid-template-columns: 1fr 1fr;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.number {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+}
+
+.entry {
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.entry:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.project-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.25rem 2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.github-link:hover {
+  color: var(--green);
+}
+
+#lightbox {
+  width: min(92vw, 52rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#lightbox::backdrop {
+  background: rgba(34, 30, 25, 0.78);
+}
+
+#lightbox img {
+  display: block;
+  width: 100%;
+  background: var(--paper);
+}
+
+#lightbox button {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4.4rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 1.25rem 1rem;
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .hero,
+  .split,
+  .project-photos {
+    grid-template-columns: 1fr;
+  }
+
+  .facts div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .site-header {
+    position: relative;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-button img,
+  .site-nav a,
+  .page {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: rise 0.55s ease;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

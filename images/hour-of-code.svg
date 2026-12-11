@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Hour of Code image placeholder">
+  <rect width="1200" height="800" fill="#e7e0d2"/>
+  <rect x="28" y="28" width="1144" height="744" fill="none" stroke="#1f4a38" stroke-width="3"/>
+  <text x="600" y="380" text-anchor="middle" font-family="Georgia, serif" font-size="54" fill="#221e19">Hour of Code</text>
+  <text x="600" y="450" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="28" fill="#5c564c">Replace images/hour-of-code.svg</text>
+</svg>

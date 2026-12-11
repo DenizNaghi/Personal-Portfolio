@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Profile photo placeholder">
+  <rect width="800" height="1000" fill="#e7e0d2"/>
+  <rect x="28" y="28" width="744" height="944" fill="none" stroke="#1f4a38" stroke-width="3"/>
+  <text x="400" y="480" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#221e19">Your photo</text>
+  <text x="400" y="540" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="24" fill="#5c564c">Replace images/profile.svg</text>
+</svg>
