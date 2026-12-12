@@ -59,31 +59,31 @@ if (lightbox && lightboxImage && lightboxClose) {
 const projectData = {
   logic: {
     kicker: "Project 01",
-    title: "Logic gates",
-    description: "[Describe what you built or demonstrated with logic gates, the problem you explored, and what you learned.]",
-    role: "[Your contribution]",
-    skills: "[Logic concepts, tools, software or other skills]"
+    title: "Logic Gates",
+    description: "Construction of simple logic gates using transistors and other electronic components.",
+    role: "Edited the video recordings, introduced the team members, and prepared and presented the conclusion.",
+    skills: "Electronics, transistors, video editing, teamwork and presentation"
   },
   hour: {
     kicker: "Project 02",
     title: "Hour of Code",
-    description: "[Describe your Hour of Code activity, the audience, what you taught, and what you learned.]",
-    role: "[Your contribution]",
-    skills: "[Programming concepts, presentation or teaching tools]"
+    description: "Organized an event to introduce coding to a community and teach children programming.",
+    role: "Explained Bug Arena, taught children three algorithm levels, supervised the children, and narrated parts of the project video.",
+    skills: "Programming concepts, teaching, supervision and presentation"
   },
   robotics: {
     kicker: "Project 03",
-    title: "Robotics Project",
-    description: "[Describe the robot or system you created, how it worked, and the challenge it solved.]",
-    role: "[Your contribution]",
-    skills: "[Robotics, electronics, programming or teamwork skills]"
+    title: "LEGO Line-Following Robot",
+    description: "Programmed a LEGO robot to follow a line using a LEGO Mindstorms EV3 setup.",
+    role: "Created the robot code, controlled the robot during experiments, managed the EV3 brick, connected wires and handled testing.",
+    skills: "LEGO Mindstorms EV3, programming, electronics and experimentation"
   },
   website: {
     kicker: "Project 04",
     title: "Personal Website",
-    description: "[Describe this portfolio website, its design direction, and the features you implemented.]",
-    role: "Designed and developed the complete portfolio experience",
-    skills: "HTML, CSS, JavaScript"
+    description: "Designed and developed a personal portfolio website and hosted it on GitHub.",
+    role: "Completed the project individually, designed the layout and structure, developed the website and organized its content.",
+    skills: "HTML, CSS, JavaScript and GitHub Pages"
   }
 };
 
@@ -116,7 +116,7 @@ if (githubLink) {
   githubLink.target = "_blank";
   githubLink.rel = "noopener";
 }
-/* Islands game */
+/* Islands game: an original pixel-art broom flight through a storybook sky. */
 const canvas = document.querySelector("#island-canvas");
 const welcome = document.querySelector("#game-welcome");
 const startButton = document.querySelector("#start-adventure");
@@ -127,79 +127,124 @@ const replayButton = document.querySelector("#replay-adventure");
 const restartButton = document.querySelector("#restart-game");
 const progressText = document.querySelector("#island-progress");
 const progressBar = document.querySelector("#progress-bar");
+const heartProgress = document.querySelector("#heart-progress");
+const visitButton = document.querySelector("#visit-island");
 
 if (canvas) {
   const ctx = canvas.getContext("2d");
   const W = canvas.width;
   const H = canvas.height;
-  const floorY = 420;
+  const WORLD = { width: 2480, height: 1180 };
   const islands = [
-    { id: "about", x: 92, y: 354, w: 145, h: 66, color: "#f3a9ba", accent: "#d97891", icon: "🌼", title: "About Me Island", kicker: "My story", copy: "[A short personal introduction and background.]" },
-    { id: "education", x: 250, y: 312, w: 150, h: 108, color: "#f7d66d", accent: "#d5ae4d", icon: "🎓", title: "Education Island", kicker: "My learning journey", copy: "[University, degree or major, and subjects you are studying.]" },
-    { id: "skills", x: 408, y: 346, w: 145, h: 74, color: "#bdb2df", accent: "#8d80b9", icon: "✨", title: "Skills Island", kicker: "What I can do", copy: "[Technical skills, soft skills, interests and strengths.]" },
-    { id: "projects", x: 563, y: 300, w: 150, h: 120, color: "#73b56a", accent: "#518d4a", icon: "🛠️", title: "Projects Island", kicker: "Things I’ve created", copy: "[Project achievements, contributions and things you have made.]" },
-    { id: "dreams", x: 718, y: 348, w: 145, h: 72, color: "#72c7c0", accent: "#479b94", icon: "🚀", title: "Dreams & Activities Island", kicker: "Where I’m going", copy: "[Volunteering, hobbies, extracurricular activities and future goals.]" }
+    { id: "about", x: 210, y: 475, radius: 115, width: 190, color: "#f5c2d0", stone: "#a889a8", icon: "✿", title: "About Me", kicker: "The story begins", copy: "I am an Electrical and Electronics Engineering student at ADA University, interested in technology, programming, and robotics. I enjoy practical projects, discovering how things work, and building skills to solve real-world problems.", landmark: "garden" },
+    { id: "education", x: 660, y: 260, radius: 120, width: 205, color: "#f6df9a", stone: "#b59e84", icon: "✦", title: "Education", kicker: "A place to learn", copy: "ADA University — Electrical and Electronics Engineering (2026–2030). My academic interests include robotics, electronics, programming, and automation, especially the ways hardware and software work together.", landmark: "academy" },
+    { id: "skills", x: 1110, y: 650, radius: 120, width: 205, color: "#cfc5ef", stone: "#9286b6", icon: "❋", title: "Skills & Interests", kicker: "Tools in my satchel", copy: "Programming: Python and Blender. Robotics: LEGO Mindstorms EV3 and Arduino. I am proficient in Microsoft Office programs, and enjoy computer games, tennis, and volunteering.", landmark: "grove" },
+    { id: "projects", x: 1640, y: 285, radius: 135, width: 225, color: "#bde6d2", stone: "#739b8d", icon: "⚙", title: "Projects", kicker: "Made with curiosity", copy: "Four projects from my learning journey: transistor logic gates, a community Hour of Code, a LEGO line-following robot, and this personal portfolio. Explore the snapshots and summaries below.", landmark: "workshop" },
+    { id: "dreams", x: 2200, y: 550, radius: 125, width: 215, color: "#aee2e8", stone: "#709ca7", icon: "☾", title: "Dreams & Activities", kicker: "The next chapter", copy: "I have volunteered at the U17 World Championship Wrestling, Baku City Circuit, and Sabah FK Champions League games. I hope to grow into a successful engineer, gain experience in robotics and automation, and apply what I learn to real-world challenges.", landmark: "lighthouse" }
+  ];
+  const projectShowcase = [
+    { title: "Logic Gates", image: "images/logic-gates.jpg", alt: "Transistor and electronic components used for logic gates", detail: "Built simple logic gates from transistors and electronic components. Edited the video, introduced teammates, and presented the conclusion." },
+    { title: "Hour of Code", image: "images/hour-of-code.jpg", alt: "Children learning programming at a community event", detail: "Helped introduce coding to children: explained Bug Arena, taught three algorithm levels, supervised coding, and narrated parts of the video." },
+    { title: "LEGO Line-Following Robot", image: "images/line-following-robot.jpg", alt: "LEGO Mindstorms robot following a black line", detail: "Programmed a LEGO Mindstorms EV3 robot to follow a line, then managed the brick and connections during experiments." },
+    { title: "Personal Portfolio", image: "images/personal-website.jpg", alt: "Illustrated portfolio website concept", detail: "Designed and built this portfolio individually, organized its content, and hosted it with GitHub Pages." }
   ];
   const discovered = new Set();
-  const keys = {};
+  const keys = Object.create(null);
+  const stars = Array.from({ length: 92 }, (_, index) => ({
+    x: (index * 197 + 41) % WORLD.width,
+    y: (index * 113 + 29) % WORLD.height,
+    size: index % 7 === 0 ? 3 : 2,
+    phase: index * 0.73
+  }));
+  const motes = Array.from({ length: 24 }, (_, index) => ({
+    x: (index * 149 + 67) % WORLD.width,
+    y: (index * 211 + 90) % WORLD.height,
+    phase: index * 1.37,
+    hue: index % 3
+  }));
   let started = false;
   let panelOpen = false;
   let lastTime = 0;
-  let frameId = 0;
+  let nearestIsland = null;
+  let completionTimer = 0;
+  let camera = { x: 0, y: 0 };
 
   const player = {
-    x: 32,
-    y: floorY - 48,
-    w: 38,
-    h: 48,
+    x: 120,
+    y: 420,
     vx: 0,
     vy: 0,
-    speed: 210,
-    jumpSpeed: 510,
-    grounded: true,
     facing: 1,
-    landTime: 0
+    radius: 18,
+    speed: 310
   };
 
   const setProgress = () => {
     const count = discovered.size;
-    progressText.textContent = `${count} / 5`;
-    progressBar.style.width = `${count * 20}%`;
+    progressText.textContent = `${count} / ${islands.length}`;
+    progressBar.style.width = `${(count / islands.length) * 100}%`;
+    heartProgress.textContent = Array.from({ length: islands.length }, (_, index) => index < count ? "♥" : "♡").join(" ");
+    heartProgress.setAttribute("aria-label", `${count} of ${islands.length} islands discovered`);
+  };
+
+  const clearKeys = () => {
+    Object.keys(keys).forEach((key) => { keys[key] = false; });
   };
 
   const resetGame = () => {
+    window.clearTimeout(completionTimer);
     discovered.clear();
-    player.x = 32;
-    player.y = floorY - player.h;
+    player.x = 120;
+    player.y = 420;
     player.vx = 0;
     player.vy = 0;
-    player.grounded = true;
-    player.landTime = 0;
+    player.facing = 1;
+    camera.x = 0;
+    camera.y = 0;
     started = true;
     panelOpen = false;
+    nearestIsland = null;
+    clearKeys();
     if (islandPanel) islandPanel.hidden = true;
     if (completionPanel) completionPanel.hidden = true;
     if (welcome) welcome.hidden = true;
+    if (visitButton) visitButton.hidden = true;
     setProgress();
   };
 
+  const renderProjectShowcase = () => {
+    const container = document.querySelector("#island-projects");
+    if (!container) return;
+    container.innerHTML = projectShowcase.map((project) => `
+      <article class="island-project-card">
+        <img src="${project.image}" alt="${project.alt}" loading="lazy">
+        <div><h4>${project.title}</h4><p>${project.detail}</p></div>
+      </article>
+    `).join("");
+    container.hidden = false;
+  };
+
   const showIsland = (island) => {
-    if (!islandPanel || panelOpen) return;
+    if (!islandPanel || panelOpen || !island) return;
     discovered.add(island.id);
     setProgress();
     document.querySelector("#island-panel-icon").textContent = island.icon;
     document.querySelector("#island-panel-kicker").textContent = island.kicker;
     document.querySelector("#island-panel-title").textContent = island.title;
     document.querySelector("#island-panel-copy").textContent = island.copy;
+    const projectContainer = document.querySelector("#island-projects");
+    if (projectContainer) projectContainer.hidden = island.id !== "projects";
+    if (island.id === "projects") renderProjectShowcase();
     islandPanel.hidden = false;
     panelOpen = true;
+    clearKeys();
 
     if (discovered.size === islands.length) {
-      window.setTimeout(() => {
+      completionTimer = window.setTimeout(() => {
         islandPanel.hidden = true;
         panelOpen = false;
         completionPanel.hidden = false;
-      }, 900);
+      }, 1300);
     }
   };
 
@@ -209,331 +254,319 @@ if (canvas) {
     panelOpen = false;
   };
 
-  const interact = () => {
-    if (!started || panelOpen) return;
+  const getNearestIsland = () => {
     let nearest = null;
-    let nearestDistance = 82;
+    let distance = Infinity;
     islands.forEach((island) => {
-      const islandCenter = island.x + island.w / 2;
-      const playerCenter = player.x + player.w / 2;
-      const distance = Math.abs(playerCenter - islandCenter);
-      if (distance < nearestDistance) {
+      const currentDistance = Math.hypot(player.x - island.x, player.y - (island.y - 16));
+      if (currentDistance < island.radius + 78 && currentDistance < distance) {
         nearest = island;
-        nearestDistance = distance;
+        distance = currentDistance;
       }
     });
-    if (nearest) showIsland(nearest);
+    return nearest;
   };
 
-  const drawCloud = (x, y, scale = 1) => {
-    ctx.fillStyle = "rgba(255,255,255,0.82)";
-    ctx.beginPath();
-    ctx.arc(x, y, 17 * scale, 0, Math.PI * 2);
-    ctx.arc(x + 24 * scale, y - 8 * scale, 25 * scale, 0, Math.PI * 2);
-    ctx.arc(x + 52 * scale, y, 18 * scale, 0, Math.PI * 2);
-    ctx.fill();
+  const interact = () => {
+    if (started && !panelOpen && nearestIsland) showIsland(nearestIsland);
   };
 
-  const drawPalm = (x, y, scale = 1) => {
-    ctx.strokeStyle = "#8b6247";
-    ctx.lineWidth = 7 * scale;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.quadraticCurveTo(x - 5 * scale, y - 35 * scale, x + 3 * scale, y - 67 * scale);
-    ctx.stroke();
-    ctx.fillStyle = "#4f9653";
-    for (let i = 0; i < 5; i++) {
-      const angle = -2.4 + i * 1.2;
-      ctx.beginPath();
-      ctx.ellipse(x + Math.cos(angle) * 24 * scale, y - 66 * scale + Math.sin(angle) * 14 * scale, 30 * scale, 9 * scale, angle, 0, Math.PI * 2);
-      ctx.fill();
+  const fillRect = (x, y, width, height, color) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.round(width), Math.round(height));
+  };
+
+  const drawCloud = (x, y, scale, alpha) => {
+    ctx.globalAlpha = alpha;
+    fillRect(x + 12 * scale, y, 46 * scale, 12 * scale, "#fffdf9");
+    fillRect(x, y + 10 * scale, 76 * scale, 15 * scale, "#fffdf9");
+    fillRect(x + 9 * scale, y + 20 * scale, 58 * scale, 8 * scale, "#fffdf9");
+    ctx.globalAlpha = 1;
+  };
+
+  const drawCastle = (x, y, time) => {
+    const twinkle = Math.sin(time * 0.004 + x) > 0.6;
+    fillRect(x + 8, y - 54, 46, 54, "#b8a7c7");
+    fillRect(x, y - 38, 62, 38, "#d4c4d9");
+    fillRect(x + 15, y - 67, 14, 13, "#8d7aab");
+    fillRect(x + 10, y - 79, 24, 12, "#8d7aab");
+    fillRect(x + 44, y - 59, 12, 12, "#8d7aab");
+    fillRect(x + 39, y - 72, 22, 13, "#8d7aab");
+    fillRect(x + 28, y - 23, 12, 23, "#79678f");
+    fillRect(x + 5, y - 27, 8, 8, twinkle ? "#fff4b1" : "#f4e3a8");
+    fillRect(x + 48, y - 27, 8, 8, "#f4e3a8");
+  };
+
+  const drawTree = (x, y, scale = 1) => {
+    fillRect(x - 4 * scale, y - 28 * scale, 9 * scale, 30 * scale, "#765a56");
+    fillRect(x - 17 * scale, y - 44 * scale, 34 * scale, 13 * scale, "#648f7a");
+    fillRect(x - 11 * scale, y - 54 * scale, 24 * scale, 15 * scale, "#7ca990");
+    fillRect(x - 5 * scale, y - 61 * scale, 13 * scale, 12 * scale, "#9ac3a5");
+    fillRect(x - 12 * scale, y - 44 * scale, 5 * scale, 4 * scale, "#f3dd91");
+  };
+
+  const drawFlowers = (x, y, time, seed) => {
+    for (let i = 0; i < 4; i++) {
+      const px = x + (i - 1.5) * 17;
+      const sway = Math.sin(time * 0.003 + seed + i) * 2;
+      fillRect(px + sway, y - 13, 3, 13, "#568b70");
+      fillRect(px - 3 + sway, y - 19, 4, 4, i % 2 ? "#f5a9ba" : "#f6df9a");
+      fillRect(px + 1 + sway, y - 19, 4, 4, "#fff2cc");
+      fillRect(px + sway, y - 15, 4, 4, "#fffdf1");
     }
   };
 
   const drawIsland = (island, time) => {
-    const bob = Math.sin(time * 0.0015 + island.x) * 3;
-    ctx.fillStyle = "#5d9d56";
-    ctx.beginPath();
-    ctx.ellipse(island.x + island.w / 2, island.y + island.h - 8 + bob, island.w / 2, island.h / 2, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#e9ce83";
-    ctx.beginPath();
-    ctx.ellipse(island.x + island.w / 2, island.y + island.h - 14 + bob, island.w * 0.42, island.h * 0.24, 0, 0, Math.PI * 2);
-    ctx.fill();
+    const bob = Math.sin(time * 0.001 + island.x) * 5;
+    const x = island.x - camera.x;
+    const y = island.y - camera.y + bob;
+    if (x < -island.width || x > W + island.width || y < -180 || y > H + 180) return;
 
-    ctx.fillStyle = island.accent;
-    ctx.beginPath();
-    ctx.arc(island.x + island.w * 0.72, island.y + 18 + bob, 13, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = island.color;
-    ctx.beginPath();
-    ctx.arc(island.x + island.w * 0.72, island.y + 13 + bob, 19, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.arc(island.x + island.w * 0.72, island.y + 13 + bob, 6, 0, Math.PI * 2);
-    ctx.fill();
+    // Floating rock strata and grass-topped, stepped island.
+    fillRect(x - island.width / 2 + 14, y + 15, island.width - 28, 12, island.stone);
+    fillRect(x - island.width / 2 + 30, y + 27, island.width - 60, 12, "#887d9b");
+    fillRect(x - island.width / 2 + 49, y + 39, island.width - 98, 9, "#746b89");
+    fillRect(x - island.width / 2, y, island.width, 16, island.color);
+    fillRect(x - island.width / 2 + 12, y - 7, island.width - 24, 8, "#e5f2d5");
+    fillRect(x - island.width / 2 + 28, y - 12, island.width - 56, 6, "#f4f4d5");
 
-    drawPalm(island.x + island.w * 0.24, island.y + 62 + bob, 0.55);
-
-    ctx.fillStyle = discovered.has(island.id) ? "#fff" : "#26353a";
-    ctx.font = "700 15px Trebuchet MS";
-    ctx.textAlign = "center";
-    ctx.fillText(discovered.has(island.id) ? "✓ " + island.title : island.title, island.x + island.w / 2, island.y - 42 + bob);
-
-    ctx.strokeStyle = "#26353a";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(island.x + island.w / 2 - 18, island.y + island.h - 30 + bob);
-    ctx.lineTo(island.x + island.w / 2 - 18, island.y + island.h - 82 + bob);
-    ctx.lineTo(island.x + island.w / 2 + 34, island.y + island.h - 82 + bob);
-    ctx.lineTo(island.x + island.w / 2 + 18, island.y + island.h - 66 + bob);
-    ctx.lineTo(island.x + island.w / 2 + 34, island.y + island.h - 50 + bob);
-    ctx.closePath();
-    ctx.fillStyle = discovered.has(island.id) ? "#ef7f70" : "#fff0a4";
-    ctx.fill();
-    ctx.stroke();
-  };
-
-  const drawPlayer = (time) => {
-    const walking = Math.abs(player.vx) > 10 && player.grounded;
-    const jumping = !player.grounded;
-    const idleBob = !walking && !jumping ? Math.sin(time * 0.003) * 1.1 : 0;
-    const walkBounce = walking ? Math.abs(Math.sin(time * 0.018)) * 3.2 : 0;
-    const blinkCycle = (time * 0.001) % 4.2;
-    const blinking = blinkCycle > 3.75 && blinkCycle < 3.92;
-    const landing = player.landTime > 0;
-    const landingScale = landing ? Math.sin((player.landTime / 0.18) * Math.PI) : 0;
-    const scaleX = 1 + landingScale * 0.13;
-    const scaleY = 1 - landingScale * 0.16;
-    const earLift = jumping ? Math.min(Math.max(-player.vy / 520, -0.12), 0.38) : 0;
-    const earPhase = walking ? Math.sin(time * 0.018) * 0.07 : Math.sin(time * 0.003) * 0.025;
-
-    ctx.save();
-    ctx.translate(
-      player.x + player.w / 2,
-      player.y + player.h / 2 + idleBob + walkBounce
-    );
-    ctx.scale(player.facing, 1);
-    ctx.scale(scaleX, scaleY);
-
-    // Soft shadow stays level while the bunny squashes, bounces or jumps.
-    ctx.fillStyle = "rgba(38, 53, 58, 0.16)";
-    ctx.beginPath();
-    ctx.ellipse(0, 24 - walkBounce, 17, 4.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Fluffy cream body.
-    ctx.fillStyle = "#fff1da";
-    ctx.beginPath();
-    ctx.ellipse(0, 7, 16, 18, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Tiny pink cheek tufts and fluffy tail.
-    ctx.fillStyle = "#f7bfd0";
-    ctx.beginPath();
-    ctx.arc(-14, 5, 5.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(14, 10, 6.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Short legs with little feet.
-    const step = walking ? Math.sin(time * 0.018) * 3 : 0;
-    ctx.fillStyle = "#fff1da";
-    ctx.beginPath();
-    ctx.ellipse(-8 + step, 21, 7, 4.5, -0.12, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(8 - step, 21, 7, 4.5, 0.12, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#f1b6c7";
-    ctx.beginPath();
-    ctx.ellipse(-8 + step, 22.5, 3.5, 2.2, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(8 - step, 22.5, 3.5, 2.2, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Long, naturally animated floppy ears.
-    const drawEar = (side) => {
-      ctx.save();
-      ctx.translate(side * 8, -12);
-      ctx.rotate(side * (0.12 + earLift + earPhase));
-      ctx.fillStyle = "#fff1da";
-      ctx.beginPath();
-      ctx.ellipse(0, -18, 6.5, 22, side * 0.18, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#f3b6c5";
-      ctx.beginPath();
-      ctx.ellipse(0, -19, 3, 15, side * 0.18, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    };
-    drawEar(-1);
-    drawEar(1);
-
-    // Round head and soft crown fur.
-    ctx.fillStyle = "#fff7e8";
-    ctx.beginPath();
-    ctx.arc(0, -15, 17, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(-5, -29, 5.5, 0, Math.PI * 2);
-    ctx.arc(1, -31, 5.5, 0, Math.PI * 2);
-    ctx.arc(7, -29, 5.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Expressive eyes, blush and sweet smile.
-    ctx.fillStyle = "#4b4247";
-    if (blinking) {
-      ctx.strokeStyle = "#4b4247";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(-9, -16);
-      ctx.quadraticCurveTo(-6.5, -14.5, -4, -16);
-      ctx.moveTo(4, -16);
-      ctx.quadraticCurveTo(6.5, -14.5, 9, -16);
-      ctx.stroke();
-    } else {
-      ctx.beginPath();
-      ctx.arc(-7, -17, 3.1, 0, Math.PI * 2);
-      ctx.arc(7, -17, 3.1, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#fff";
-      ctx.beginPath();
-      ctx.arc(-6, -18.2, 1, 0, Math.PI * 2);
-      ctx.arc(8, -18.2, 1, 0, Math.PI * 2);
-      ctx.fill();
+    // Sparkling waterfall ribbons under islands with a waterfall landmark.
+    if (island.landmark === "lighthouse" || island.landmark === "garden") {
+      for (let i = 0; i < 4; i++) {
+        const fall = (time * 0.055 + i * 19) % 74;
+        fillRect(x - 26 + i * 16, y + 28 + fall, 4, 14, i % 2 ? "#a8e7f2" : "#d2f6f7");
+      }
     }
 
-    ctx.fillStyle = "#ef9eb5";
-    ctx.beginPath();
-    ctx.ellipse(-11, -10, 4.2, 2.5, 0, 0, Math.PI * 2);
-    ctx.ellipse(11, -10, 4.2, 2.5, 0, 0, Math.PI * 2);
-    ctx.fill();
+    if (island.landmark === "academy") drawCastle(x - 26, y - 9, time);
+    if (island.landmark === "garden" || island.landmark === "grove") {
+      drawTree(x - 47, y - 7, 0.9);
+      drawTree(x + 46, y - 7, 0.72);
+    }
+    if (island.landmark === "workshop") {
+      drawCastle(x - 34, y - 7, time);
+      fillRect(x + 48, y - 35, 18, 28, "#c58489");
+      fillRect(x + 44, y - 43, 26, 10, "#9b6b87");
+      fillRect(x + 55, y - 28, 6, 8, "#fff0bc");
+    }
+    if (island.landmark === "lighthouse") {
+      fillRect(x - 8, y - 39, 16, 40, "#fff0d2");
+      fillRect(x - 12, y - 47, 24, 9, "#db8790");
+      fillRect(x - 5, y - 32, 7, 8, "#f1bf79");
+      ctx.globalAlpha = 0.25 + (Math.sin(time * 0.004) + 1) * 0.12;
+      fillRect(x - 57, y - 43, 48, 4, "#fff1b1");
+      ctx.globalAlpha = 1;
+    }
 
-    ctx.fillStyle = "#df91a7";
-    ctx.beginPath();
-    ctx.moveTo(-2, -12);
-    ctx.quadraticCurveTo(0, -9.5, 2, -12);
-    ctx.quadraticCurveTo(0, -7.5, -2, -12);
-    ctx.fill();
-    ctx.strokeStyle = "#8d5968";
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(-4, -8);
-    ctx.quadraticCurveTo(0, -4.5, 4, -8);
-    ctx.stroke();
+    drawFlowers(x + 8, y - 7, time, island.x);
+    ctx.textAlign = "center";
+    ctx.font = "bold 13px Trebuchet MS";
+    ctx.fillStyle = "#314a61";
+    ctx.fillText(discovered.has(island.id) ? `♥ ${island.title}` : island.title, x, y - 28);
+    ctx.fillStyle = "#fff9e9";
+    ctx.fillRect(x - 8, y - 4, 16, 4);
+    ctx.fillRect(x - 4, y - 8, 8, 4);
+    ctx.fillStyle = "#e9a1b5";
+    ctx.fillRect(x - 4, y - 4, 8, 4);
+  };
 
+  const drawStudent = (time) => {
+    const bob = Math.sin(time * 0.012) * 2 + Math.min(Math.abs(player.vx + player.vy) * 0.006, 2);
+    const angle = Math.max(-0.2, Math.min(0.2, player.vy * 0.00055 - player.vx * 0.00015));
+    const x = Math.round(player.x - camera.x);
+    const y = Math.round(player.y - camera.y + bob);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(player.facing, 1);
+    ctx.rotate(angle);
+
+    // Broom handle, tied bristles and subtle motion trail.
+    fillRect(-35, 11, 66, 4, "#79563e");
+    fillRect(-43, 8 + Math.sin(time * 0.02) * 1.5, 12, 4, "#c99a61");
+    fillRect(-47, 5 + Math.sin(time * 0.02) * 1.5, 5, 12, "#d8b576");
+    fillRect(-39, 6, 5, 3, "#e6c88c");
+    if (Math.abs(player.vx) + Math.abs(player.vy) > 80) {
+      ctx.globalAlpha = 0.32;
+      fillRect(-65, 16, 22, 2, "#fff8d8");
+      fillRect(-59, 21, 15, 2, "#d4f4f2");
+      ctx.globalAlpha = 1;
+    }
+
+    // Student robe and fluttering scarf.
+    fillRect(-7, -4, 22, 20, "#75689c");
+    fillRect(-12, 2 + Math.sin(time * 0.018) * 2, 7, 13, "#8e80b1");
+    fillRect(13, 0, 6, 12, "#665d8a");
+    fillRect(1, -3, 5, 16, "#f4d487");
+    fillRect(4, 1, 3, 13, "#e7a9bd");
+    fillRect(11, -11, 13, 4, "#9a644f");
+    fillRect(20, -14 + Math.sin(time * 0.016) * 2, 8, 4, "#9a644f");
+
+    // Face, wind-blown hair and a small original student cap.
+    fillRect(-1, -17, 17, 14, "#f2c99e");
+    fillRect(-4, -19, 19, 5, "#4f3d54");
+    fillRect(-7, -15, 6, 10, "#4f3d54");
+    fillRect(1, -13, 2, 2, "#3b3443");
+    fillRect(9, -13, 2, 2, "#3b3443");
+    fillRect(5, -8, 4, 2, "#be7481");
+    fillRect(-4, -22, 19, 4, "#665887");
+    fillRect(-1, -26, 13, 4, "#665887");
+    fillRect(10, -23, 8, 3, "#e5c27c");
+
+    // Feet and robe details.
+    fillRect(-5, 15, 8, 4, "#493d5c");
+    fillRect(7, 15, 8, 4, "#493d5c");
+    fillRect(3, 4, 3, 3, "#f8e9b9");
     ctx.restore();
+
+    // Warm pixel shadow/glow beneath the flyer.
+    ctx.globalAlpha = 0.22;
+    fillRect(x - 15, y + 25, 30, 3, "#fff2c6");
+    ctx.globalAlpha = 1;
+  };
+
+  const drawSky = (time) => {
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#8bcde9");
+    sky.addColorStop(0.55, "#c3e8f1");
+    sky.addColorStop(1, "#f5e7ee");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Distant watercolor cloud banks.
+    drawCloud(40 - camera.x * 0.11, 90 - camera.y * 0.08, 1.3, 0.55);
+    drawCloud(470 - camera.x * 0.09, 205 - camera.y * 0.1, 1.05, 0.48);
+    drawCloud(760 - camera.x * 0.13, 65 - camera.y * 0.07, 1.2, 0.55);
+    for (let i = 0; i < 6; i++) {
+      const driftX = ((i * 181 - camera.x * 0.2 + time * (0.006 + i * 0.0002)) % (W + 190)) - 95;
+      const driftY = 315 + (i % 3) * 78 - camera.y * 0.12;
+      drawCloud(driftX, driftY, 0.62 + (i % 2) * 0.18, 0.28);
+    }
+
+    stars.forEach((star) => {
+      const sx = star.x - camera.x * 0.28;
+      const sy = star.y - camera.y * 0.24;
+      if (sx < -5 || sx > W + 5 || sy < -5 || sy > H + 5) return;
+      const alpha = 0.38 + (Math.sin(time * 0.002 + star.phase) + 1) * 0.28;
+      ctx.globalAlpha = alpha;
+      fillRect(sx, sy, star.size, star.size, star.size === 3 ? "#fff6be" : "#fffdf0");
+      if (star.size === 3) {
+        fillRect(sx - 3, sy + 1, 8, 1, "#fffdf0");
+        fillRect(sx + 1, sy - 3, 1, 8, "#fffdf0");
+      }
+      ctx.globalAlpha = 1;
+    });
+
+    motes.forEach((mote) => {
+      const sx = (mote.x - camera.x * 0.72 + time * 0.012) % WORLD.width;
+      const sy = mote.y - camera.y * 0.7 + Math.sin(time * 0.002 + mote.phase) * 9;
+      if (sx < -4 || sx > W + 4 || sy < -4 || sy > H + 4) return;
+      ctx.globalAlpha = 0.35 + (Math.sin(time * 0.004 + mote.phase) + 1) * 0.3;
+      fillRect(sx, sy, 3, 3, mote.hue === 0 ? "#fff3ad" : mote.hue === 1 ? "#f7b7cc" : "#fffdf3");
+      ctx.globalAlpha = 1;
+    });
+  };
+
+  const update = (dt, time) => {
+    if (!started || panelOpen) {
+      player.vx *= 0.85;
+      player.vy *= 0.85;
+      return;
+    }
+
+    let dx = 0;
+    let dy = 0;
+    if (keys.ArrowLeft || keys.KeyA) dx -= 1;
+    if (keys.ArrowRight || keys.KeyD) dx += 1;
+    if (keys.ArrowUp || keys.KeyW) dy -= 1;
+    if (keys.ArrowDown || keys.KeyS) dy += 1;
+    if (dx !== 0 && dy !== 0) {
+      dx *= Math.SQRT1_2;
+      dy *= Math.SQRT1_2;
+    }
+
+    const response = Math.min(1, dt * 5.5);
+    player.vx += (dx * player.speed - player.vx) * response;
+    player.vy += (dy * player.speed - player.vy) * response;
+    if (dx === 0) player.vx *= Math.max(0, 1 - dt * 1.7);
+    if (dy === 0) player.vy *= Math.max(0, 1 - dt * 1.7);
+    if (dx !== 0) player.facing = dx < 0 ? -1 : 1;
+    player.x = Math.max(36, Math.min(WORLD.width - 36, player.x + player.vx * dt));
+    player.y = Math.max(55, Math.min(WORLD.height - 65, player.y + player.vy * dt));
+
+    const targetX = Math.max(0, Math.min(WORLD.width - W, player.x - W * 0.48));
+    const targetY = Math.max(0, Math.min(WORLD.height - H, player.y - H * 0.52));
+    camera.x += (targetX - camera.x) * Math.min(1, dt * 3.2);
+    camera.y += (targetY - camera.y) * Math.min(1, dt * 3.2);
+
+    nearestIsland = getNearestIsland();
+    if (visitButton) {
+      visitButton.hidden = !nearestIsland;
+      if (nearestIsland) visitButton.textContent = `Visit ${nearestIsland.title} · E`;
+    }
   };
 
   const draw = (time) => {
     ctx.clearRect(0, 0, W, H);
-    const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, "#75bdd2");
-    sky.addColorStop(0.7, "#9eddea");
-    sky.addColorStop(1, "#61b7c9");
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
-
-    drawCloud(80, 75, 0.8);
-    drawCloud(420, 55, 1);
-    drawCloud(760, 90, 0.65);
-
-    ctx.fillStyle = "rgba(255,255,255,0.22)";
-    for (let x = -20; x < W; x += 130) {
-      const y = 438 + Math.sin(time * 0.002 + x) * 5;
-      ctx.beginPath();
-      ctx.ellipse(x, y, 55, 7, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
+    drawSky(time);
     islands.forEach((island) => drawIsland(island, time));
-    drawPlayer(time);
+    drawStudent(time);
 
-    ctx.fillStyle = "#26353a";
-    ctx.font = "700 13px Trebuchet MS";
-    ctx.textAlign = "left";
-    ctx.fillText(started ? "Press E near an island" : "Start the adventure", 18, H - 18);
-  };
-
-  const update = (dt) => {
-    if (!started || panelOpen) {
-      player.vx = 0;
-      if (player.landTime > 0) player.landTime = Math.max(0, player.landTime - dt);
-      return;
+    if (nearestIsland && !panelOpen) {
+      const promptX = nearestIsland.x - camera.x;
+      const promptY = nearestIsland.y - camera.y - 60;
+      fillRect(promptX - 68, promptY - 13, 136, 23, "rgba(255,250,240,0.9)");
+      ctx.fillStyle = "#4c5571";
+      ctx.font = "bold 12px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText("E  ·  Visit island", promptX, promptY + 3);
     }
-    const wasGrounded = player.grounded;
-    let direction = 0;
-    if (keys.ArrowLeft || keys.KeyA) direction -= 1;
-    if (keys.ArrowRight || keys.KeyD) direction += 1;
-    player.vx = direction * player.speed;
-    if (direction !== 0) player.facing = direction;
-
-    player.vy += 1500 * dt;
-    player.x += player.vx * dt;
-    player.y += player.vy * dt;
-
-    if (player.x < 8) player.x = 8;
-    if (player.x + player.w > W - 8) player.x = W - 8 - player.w;
-    if (player.y + player.h >= floorY) {
-      player.y = floorY - player.h;
-      player.vy = 0;
-      player.grounded = true;
-      if (!wasGrounded) player.landTime = 0.18;
-    } else {
-      player.grounded = false;
-    }
-    if (player.landTime > 0) {
-      player.landTime = Math.max(0, player.landTime - dt);
+    if (!started) {
+      ctx.fillStyle = "rgba(73, 83, 117, 0.88)";
+      ctx.font = "bold 13px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText("A world of little wonders is waiting", W / 2, H - 22);
     }
   };
 
   const loop = (time) => {
     const dt = Math.min((time - lastTime) / 1000 || 0, 0.032);
     lastTime = time;
-    update(dt);
+    update(dt, time);
     draw(time);
-    frameId = requestAnimationFrame(loop);
-  };
-
-  const jump = () => {
-    if (started && !panelOpen && player.grounded) {
-      player.vy = -player.jumpSpeed;
-      player.grounded = false;
-    }
+    requestAnimationFrame(loop);
   };
 
   window.addEventListener("keydown", (event) => {
-    if (["ArrowLeft", "ArrowRight", "ArrowUp", "Space"].includes(event.code)) {
-      event.preventDefault();
-    }
+    const movementKeys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"];
+    if (movementKeys.includes(event.code)) event.preventDefault();
     keys[event.code] = true;
-    if (event.code === "ArrowUp" || event.code === "Space") jump();
     if (event.code === "KeyE") interact();
   });
   window.addEventListener("keyup", (event) => {
     keys[event.code] = false;
   });
+  window.addEventListener("blur", clearKeys);
 
-  document.querySelectorAll(".mobile-controls button").forEach((button) => {
+  document.querySelectorAll(".mobile-controls button[data-control]").forEach((button) => {
     const control = button.dataset.control;
+    const code = {
+      up: "ArrowUp",
+      down: "ArrowDown",
+      left: "ArrowLeft",
+      right: "ArrowRight"
+    }[control];
     const press = (event) => {
       event.preventDefault();
-      if (control === "left") keys.ArrowLeft = true;
-      if (control === "right") keys.ArrowRight = true;
-      if (control === "jump") jump();
       if (control === "interact") interact();
+      else if (code) keys[code] = true;
     };
     const release = (event) => {
       event.preventDefault();
-      if (control === "left") keys.ArrowLeft = false;
-      if (control === "right") keys.ArrowRight = false;
+      if (code) keys[code] = false;
     };
     button.addEventListener("pointerdown", press);
     button.addEventListener("pointerup", release);
+    button.addEventListener("pointercancel", release);
     button.addEventListener("pointerleave", release);
   });
 
@@ -541,7 +574,8 @@ if (canvas) {
   if (replayButton) replayButton.addEventListener("click", resetGame);
   if (restartButton) restartButton.addEventListener("click", resetGame);
   if (closeIslandPanel) closeIslandPanel.addEventListener("click", closePanel);
+  if (visitButton) visitButton.addEventListener("click", interact);
 
   setProgress();
-  frameId = requestAnimationFrame(loop);
+  requestAnimationFrame(loop);
 }

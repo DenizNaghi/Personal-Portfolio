@@ -2,19 +2,19 @@
 
 A personal portfolio website for SITE 1101: Principles of Information Systems. The visual direction is **Field Notes**: a warm paper background, near-black text, a deep green accent, and serif headings.
 
-Personal details are still placeholders in square brackets, such as `[Your name]`. They will be replaced only with text you provide.
+This portfolio presents Deniz Naghizade’s education, skills, interests, projects, volunteering, future goals, and interactive Islands game.
 
 ## Pages
 
-- `index.html` is the home page: photo, name, introduction, university, major, interests, and goals.
-- `about.html` is education, skills, activities, and achievements.
-- `projects.html` is Project 1, Hour of Code, and Robotics.
+- `index.html` is the complete portfolio: Home, About, Projects, Islands, and Footer.
+- `about.html` redirects to the About section for compatibility with existing links.
+- `projects.html` redirects to the Projects section for compatibility with existing links.
 
 ## Folders
 
-- `css/styles.css` holds the palette, layout, and animation for every page.
-- `js/main.js` opens the mobile menu and the larger photo view.
-- `images/` holds the profile photo and project images. The current files are labeled placeholders.
+- `css/styles.css` holds the palette, layout, and animation for the complete portfolio.
+- `js/main.js` handles navigation, project dialogs, the photo lightbox, and the Islands game.
+- `images/` holds the profile, project, and portfolio artwork.
 
 ## View the site on your computer
 
@@ -28,12 +28,4 @@ Then visit `http://localhost:8765`.
 
 ## GitHub Pages
 
-The site uses relative links (`css/styles.css`, `about.html`), so it can be published from the root of a GitHub repository. Publishing steps come later, after the pages have your real content.
-
-## What is still missing
-
-- Your name, introduction, university, major, interests, and goals
-- Education, skills, activities, and achievements
-- A real title and description for Project 1
-- Descriptions and real photos for Hour of Code and Robotics
-- Your GitHub username (the footer currently points at `https://github.com/your-username`)
+The site uses relative links (`css/styles.css`, `about.html`), so it can be published from the root of a GitHub repository.
